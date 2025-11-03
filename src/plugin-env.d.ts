@@ -42,6 +42,13 @@ declare interface ExtensionContextEventMap {
 	 * 此回调是扩展程序生命周期中最后一个被调用的函数
 	 */
 	"extension-unload": Event;
+	/**
+	 * 当本插件所处的环境下接收到了来自特定 WebView 窗口的消息时触发
+	 */
+	"webview-message": CustomEvent<{
+		windowId: string;
+		message: any;
+	}>;
 }
 
 /**
@@ -77,6 +84,32 @@ declare interface PluginContext extends EventTarget {
 		injectPointName: string,
 		injectComponent: ComponentType,
 	): void;
+	/**
+	 * 注册一个 WebView 窗口，以便可以通过 API 打开该窗口，并显示插件提供的内容
+	 * @param windowId 窗口 ID，此 ID 需要在所有插件中唯一
+	 * @param windowComponent 窗口组件，将会被注入到新窗口的一个 div#root 元素中
+	 */
+	registerWebViewWindow(
+		windowId: string,
+		windowComponent: ComponentType,
+	): void;
+	/**
+	 * 打开一个已注册的 WebView 窗口，如果窗口已经被打开则将其聚焦
+	 * 在知晓窗口 ID 的情况下，你可以通过这个接口打开其他插件的窗口（前提是插件已经被加载注册窗口）
+	 * @param windowId 窗口 ID
+	 * @param windowProps 窗口属性，将会作为属性传递给窗口组件
+	 */
+	openWebViewWindow(windowId: string, windowProps?: Record<string, any>): void;
+	/**
+	 * 创建 WebView 窗口的 ID
+	 * 如果该插件脚本运行在主窗口或者其他和 WebView 窗口无关的环境下则为空字符串
+	 */
+	webviewWindowId: string;
+	/**
+	 * 创建 WebView 窗口时传递给窗口组件的属性
+	 * 如果该插件脚本运行在主窗口或者其他和 WebView 窗口无关的环境下则为空对象
+	 */
+	webviewWindowProps: Readonly<Record<string, any>>;
 	/**
 	 * 注册一个音频源
 	 *

@@ -32,17 +32,10 @@ export default defineConfig({
     input: "src/index.ts",
     output: {
         file: `dist/${packageJson.name}.js`,
-        format: "umd",
-        exports: "none",
+        format: "amd",
+        exports: "named",
         banner: !isProduction && banner.join("\n"),
         sourcemap: genSrcMap ? "inline" : "hidden",
-        globals: {
-            react: "React",
-            jotai: "Jotai",
-            "react-dom": "ReactDOM",
-            "react/jsx-runtime": "JSXRuntime",
-            "@radix-ui/themes": "RadixTheme",
-        }
     },
     onwarn(warning, warn) {
         // Suppress "Module level directives cause errors when bundled" warnings

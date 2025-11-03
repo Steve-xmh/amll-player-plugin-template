@@ -1,13 +1,16 @@
+import type { PluginContext } from "./plugin-env";
 import { ExtensionContext } from "./context";
 import { SettingPage } from "./settings";
 
-extensionContext.registerComponent("settings", SettingPage);
-extensionContext.registerComponent("context", ExtensionContext);
+export function onExtensionInitialize(extensionContext: PluginContext) {
+    extensionContext.registerComponent("settings", SettingPage);
+    extensionContext.registerComponent("context", ExtensionContext);
+}
 
-extensionContext.addEventListener("extension-load", () => {
-    console.log("extension loaded");
-});
+export function onExtensionLoad() {
+    console.log("Extension is loaded");
+}
 
-extensionContext.addEventListener("extension-unload", () => {
-    console.log("extension unloaded");
-});
+export function onExtensionUnload() {
+    console.log("Extension is unloaded");
+}
